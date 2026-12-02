@@ -12,6 +12,6 @@ build/
 .env.*
 !.env.example
 !junior/.env.example
-!junior/.env
-!junior/.env.*
+junior/.env
+junior/.env.*
 secrets.properties

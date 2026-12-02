@@ -3,10 +3,10 @@
 # Script phải chạy được nhiều lần liên tiếp mà không lỗi.
 export MSYS_NO_PATHCONV=1
 
-docker rm -f  pg-csv >/dev/null 2>&1 || true
+docker rm -f pg-csv >/dev/null 2>&1 || true
 
 docker run -d \
-    --name  pg-csv \
+    --name pg-csv \
     --restart unless-stopped \
     -e POSTGRES_DB=baocao \
     -e POSTGRES_USER=baocao \

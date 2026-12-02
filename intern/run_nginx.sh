@@ -1,3 +1,13 @@
 #!/bin/sh
 # Mục 4.1.2 – chạy trang tĩnh bằng image nginx có sẵn. Viết lệnh bên dưới.
 # Script phải chạy được nhiều lần liên tiếp mà không lỗi.
+export MSYS_NO_PATHCONV=1
+
+docker rm -f nghix-tinh >/dev/null 2>&1 || true
+
+docker run -d \
+  --name nghix-tinh \
+  --restart always \
+  -p 8083:80 \
+  -v "$(pwd)/intern/site:/usr/share/nginx/html:ro" \
+  nginx:1.26-alpine

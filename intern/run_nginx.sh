@@ -3,10 +3,10 @@
 # Script phải chạy được nhiều lần liên tiếp mà không lỗi.
 export MSYS_NO_PATHCONV=1
 
-docker rm -f nghix-tinh >/dev/null 2>&1 || true
+docker rm -f nginx-tinh >/dev/null 2>&1 || true
 
 docker run -d \
-  --name nghix-tinh \
+  --name nginx-tinh \
   --restart always \
   -p 8083:80 \
   -v "$(pwd)/intern/site:/usr/share/nginx/html:ro" \
